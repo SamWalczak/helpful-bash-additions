@@ -426,6 +426,10 @@ if [ "$CURRENT_SHELL" = "zsh" ]; then
     if [[ "$(whence -f precmd 2>/dev/null)" == *rotate_shrimp* ]]; then
         unfunction precmd
     fi
+    # A zsh prompt theme would replace this prompt
+    if [ -n "${prompt_theme:-}" ]; then
+        prompt off
+    fi
     typeset -ga psvar
 
     update_prompt() {
