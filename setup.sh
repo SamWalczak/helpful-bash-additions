@@ -164,6 +164,25 @@ ask_emoji_preference() {
     fi
 }
 
+ask_theme() {
+    local theme confirm
+    if [ "$SHELL_NAME" != "zsh" ]; then
+        return
+    fi
+    theme="$(awk '$1 == "prompt" && $2 ~ /^[A-Za-z0-9_]/ { name = $2 } END { print name }' "$SHELL_RC")"
+    case "$theme" in
+        ""|off|restore) return ;;
+    esac
+    echo "A zsh prompt theme is set in $SHELL_RC: $theme"
+    echo "The prompt from these additions replaces it. The line stays in the file."
+    read -r -p "Replace the theme? [y/N]: " confirm || confirm=""
+
+    if [[ ! "$confirm" =~ ^[Yy]([Ee][Ss])?$ ]]; then
+        echo "Installation cancelled"
+        exit 0
+    fi
+}
+
 print_reload_hint() {
     echo "Changes applied. To see them in this terminal:"
     echo "  source $SHELL_RC"
@@ -276,6 +295,7 @@ install() {
                 ;;
             2)
                 echo "Updating existing installation..."
+                ask_theme
                 ask_emoji_preference
                 ;;
             3)
@@ -288,6 +308,7 @@ install() {
                 ;;
         esac
     else
+        ask_theme
         ask_emoji_preference
     fi
 
