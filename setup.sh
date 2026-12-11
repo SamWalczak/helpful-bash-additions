@@ -185,12 +185,13 @@ ask_theme() {
 
 print_reload_hint() {
     echo "Changes applied. To see them in this terminal:"
-    echo "  source $SHELL_RC"
     if [ "${1:-}" = "installed" ]; then
-        echo "  or bsource"
-    fi
-    if [ "${THEME_REPLACED:-}" = true ]; then
-        echo "  or exit and log back in"
+        echo "  bsource or source $SHELL_RC"
+    else
+        echo "  source $SHELL_RC"
+        if [ "${THEME_REPLACED:-}" = true ]; then
+            echo "  or exit and log back in"
+        fi
     fi
     echo ""
     echo "(or open a new terminal tab - changes are permanent)"
