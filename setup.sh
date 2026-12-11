@@ -174,13 +174,13 @@ ask_theme() {
         ""|off|restore) return ;;
     esac
     echo "A zsh prompt theme is set in $SHELL_RC: $theme"
-    echo "The prompt from these additions replaces it. The line stays in the file."
     read -r -p "Replace the theme? [y/N]: " confirm || confirm=""
 
     if [[ ! "$confirm" =~ ^[Yy]([Ee][Ss])?$ ]]; then
         echo "Installation cancelled"
         exit 0
     fi
+    THEME_REPLACED=true
 }
 
 print_reload_hint() {
@@ -188,6 +188,9 @@ print_reload_hint() {
     echo "  source $SHELL_RC"
     if [ "${1:-}" = "installed" ]; then
         echo "  or: bsource"
+    fi
+    if [ "${THEME_REPLACED:-}" = true ]; then
+        echo "  or: exit and log back in"
     fi
     echo ""
     echo "(or open a new terminal tab - changes are permanent)"
